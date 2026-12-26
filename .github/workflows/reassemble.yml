@@ -32,6 +32,7 @@ jobs:
           grep -q "sha256:$WIN_SHA" /tmp/assets.txt
           grep -q "sha256:$AND_SHA" /tmp/assets.txt
           echo 'Uploaded digests verified, deleting part assets'
-          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.4.0" --jq '.assets[] | select(.name | test("-part[0-9]+\\\\.zip$")) | .id'); do echo "Deleting part asset $id"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"; done
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.4.0" --jq '.assets[] | select(.name | contains("-part")) | .id'); do echo "Deleting part asset $id"; gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$id"; done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v0.4.0" --jq '[.assets[] | select(.name | contains("-part"))] | length')" -eq 0
           echo 'Remaining assets:'
           gh release view v0.4.0 --json assets --jq '.assets[] | "\(.name) \(.size)"'
