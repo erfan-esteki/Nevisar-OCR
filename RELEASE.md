@@ -1,47 +1,30 @@
-# Nevisar OCR release checklist · pending approval
+# Nevisar OCR v0.4.0 · downloads and verification
 
-Target owner `erfan-esteki` and project name `Nevisar-OCR`. This document describes future actions only. No remote or public release is assumed. Version 0.4.0 is an internal candidate, Android versionCode 400. Do not overwrite an existing public version. If any 0.4.0 was shipped, choose a higher version and Android code.
+[Installation guide](README.md) · [GitHub release](https://github.com/erfan-esteki/Nevisar-OCR/releases/tag/v0.4.0)
 
-## Storage decision
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| [Nevisar-OCR-0.4.0-Android-arm64.apk](https://github.com/erfan-esteki/Nevisar-OCR/releases/download/v0.4.0/Nevisar-OCR-0.4.0-Android-arm64.apk) | 242,050,551 | `5fa2e48ee004bb40e07506081b8cc76e77f3cbb960b0bee6b51d63e0a4a4fd5a` |
+| [Nevisar-OCR-0.4.0-GitHub-ready.zip](https://github.com/erfan-esteki/Nevisar-OCR/releases/download/v0.4.0/Nevisar-OCR-0.4.0-GitHub-ready.zip) | 3,835,842 | `df063de4e10c959b35670e3b29d9b433d1e6d53983341a97b777011d9713c7ff` |
+| [Nevisar-OCR-0.4.0-Windows-x64.zip](https://github.com/erfan-esteki/Nevisar-OCR/releases/download/v0.4.0/Nevisar-OCR-0.4.0-Windows-x64.zip) | 314,556,011 | `9879009af58b2899508343fa72e7327f8d11c60c66a1df76b06ccbda19e7322f` |
 
-Git contains source, synthetic fixtures, previews, notices and reproducible checks. Large files stay outside Git. No Git LFS needed for this layout. See [README](../README.md) for all six individual byte sizes and SHA-256s. Their sum is 223,149,431 bytes. At 171,722,087 bytes layout.onnx exceeds the regular GitHub file limit of 100 MiB. If model tracking ever becomes necessary, decide on quotas and configure LFS **before staging any binary**. All six models are ignored, including the five smaller files. The pinned upstream revision and checksums are in src/nevisar/pack.json. For offline use, copy a verified weights directory from the model-inclusive archive and run `python tools/prepare_weights.py weights --verify-only`. For connected build preparation run the same command without --verify-only. Never place APKs, installers, wheelhouses or source-with-model ZIPs in Git. Use approved release assets instead. Exact candidate sizes are in [the release draft](RELEASE-DRAFT.md).
+In PowerShell, run the following in the download folder for the files you downloaded.
 
-## Approval and safety
-
-- [ ] Confirm ownership of the name, namespace, artwork, domains and contact details. Verify all three public wallet addresses against the owner's records.
-- [ ] Review upstream Apache terms and training data provenance, the scope of original MIT contributions, third-party binary notices and redistribution rights. Review libgfortran GPLv3+ Runtime Exception 3.1 applicability and corresponding-source obligations with qualified counsel. Check Windows bundled wheel terms, native OpenCV dependencies and test font rights. Old PC ZIPs include historical AUT labels/predictions and inherited fixtures excluded or re-rendered here. Regenerate any distribution from the reviewed clean tree. Do not publish old PC archives as-is.
-- [ ] Test an actual Windows 3.12 x64 clean install and offline run per WINDOWS.md. Test an actual Android arm64 device with 4096-byte pages per ../android/DEVELOPMENT.md. Run the paired debug-only instrumentation on a clean offline profile. Verify camera/picker denial, EXIF, PDF, exports, updater failures, memory, heating, and quality on consented real samples. Block unsupported 16 KiB devices until native libraries are rebuilt and tested.
-- [ ] Prepare separate Android production keystore and Ed25519 release trust on protected offline hardware. Use restricted backups, independent fingerprint checks and named custodians. Never use debug keys for public updates. Provision the PC raw public pin in src/nevisar/_slots.py and Android DER/SPKI public pin in android/java/Trust.java. Test fail-closed behavior, signer continuity, OS Ed25519 support, rollback limits and initial trusted install. See [PC](UPDATES.md) and [Android](../android/DEVELOPMENT.md).
-- [ ] Audit the two CI files before enabling Actions. Basic checks need public downloads but no repository secrets. Review action revisions and pin approved commit hashes before public use. Configure the protected production environment, restrict to main, require independent reviewers and prevent self-review. Set environment secret RELEASE_REVIEW_AUTHORIZED only after approval. The dispatch gate has no write access, key material, artifact upload or publishing step. It cannot itself sign or deploy. Signing remains offline.
-- [ ] Build from a clean index, test, rerun tools/review_tree.py, regenerate every checksum and update the draft. Keep previous releases immutable. Use a separate release directory outside the checkout. For PC package construction use the pinned upstream card or android/notices/MODELS.md as the model table. Do not include the instrumentation runner in a public release.
-- [ ] Obtain explicit approval for repository creation, privacy, first push and release. No step below has been executed.
-
-## Future commands, only after explicit approval
-
-Start from the clean source root. Keep release files and any keys outside it. Review every file in the index, especially image fixtures. The commands below assume the owner approves a public repository. Use private visibility instead if specified.
-
-```sh
-git init -b main
-git add -- .
-git diff --cached --stat
-git ls-files
-python tools/review_tree.py
-# Stop for human review of the list before continuing
-git commit -m "Prepare Nevisar OCR 0.4.0"
-gh repo create erfan-esteki/Nevisar-OCR --public --source=. --remote=origin
-git push -u origin main
+```powershell
+Get-FileHash .\Nevisar-OCR-0.4.0-Windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Nevisar-OCR-0.4.0-Android-arm64.apk -Algorithm SHA256
 ```
 
-Use GitHub Settings to protect main and configure the production environment. Run CI and the manual gate. Create a signed tag only from the reviewed production commit. The following commands are a draft procedure, never run on the evaluation binaries. Set RELEASE_DIR to a reviewed production-only folder with signed and verified assets and refreshed checksums.
+Match each hash to the table before installing. A checksum verifies the bytes. These evaluation packages do not include a production update signature. Android versionCode is 400.
 
-```sh
-git tag -s v0.4.0 -m "Nevisar OCR v0.4.0"
-git push origin v0.4.0
-gh release create v0.4.0 --repo erfan-esteki/Nevisar-OCR --verify-tag --draft --notes-file docs/RELEASE-DRAFT.md "$RELEASE_DIR"/*
-```
+## Which files correspond to the reliability fixes?
 
-Review filenames, signatures, MIME types, changelog and installation paths on the draft. After separate publication approval mark stable/latest through the Releases UI. Neither a GitHub-generated source ZIP nor this review archive is an update payload.
+The Windows ZIP and Android APK match the final application hashes. The Windows package was called `Nevisar-OCR-0.4.0-Windows-offline.zip` during testing. Its public filename ends in `Windows-x64.zip`.
 
-## Recheck the upload set
+The GitHub-ready ZIP in this repository and on the release page is the earlier 355-file snapshot. It lacks the subsequent fixes for large page coordinates, Android document replacement, streaming TXT/JSON export and cleanup of abandoned ONNX sessions. It cannot reproduce the final applications. The Windows distribution includes the desktop source. The complete revised Android source is absent from this snapshot.
 
-After staging, run `python tools/review_tree.py ../inventory.tsv`. It flags machine-local paths, selected credential formats, unexpected media and files ≥1 MiB. Review all remaining binary fixtures and history manually. From a Git-free archive run this before building, or use a fresh extraction. The review report lives outside the tree to avoid including itself. It is a heuristic check. Never put the inventory or local documents into release artifacts.
+## Evaluation scope
+
+On seven synthetic pages, the Linux desktop pipeline and the Android Python adapter produced identical text. Character errors were 3 of 1,748, word errors 3 of 288 and digit errors 0 of 252. All 18 expected table cells matched. At an intersection-over-union threshold of 0.5, 46 of 64 reference lines matched. Reading order received credit for 167 of 320 pairs, including missed detections in the denominator.
+
+The benchmark used host CPU libraries. It does not establish accuracy on real scans or runtime on a particular device. The native audit found 21 objects below 16 KiB alignment. Use a 4 KiB Android device.
