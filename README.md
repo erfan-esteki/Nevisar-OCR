@@ -6,6 +6,15 @@
 
 نسخهٔ آزمایشی ۰٫۴٫۰ هر شش مدل را همراه دارد و برای خواندن متن به اینترنت یا حساب کاربری نیاز ندارد. این نسخه برای متن چاپی طراحی شده است. اعداد، ترتیب ستون‌ها و مرز جدول‌ها را بازبینی کنید. برای نصب در ویندوز، فایل ZIP را استخراج کنید و دستورهای زیر را در پوشهٔ `Nevisar-OCR` اجرا کنید. اندروید به صفحهٔ حافظهٔ ۴ کیلوبایتی نیاز دارد. پیش از حذف نسخهٔ قبلی، از سندتان خروجی بگیرید.
 
+## تصاویر محیط برنامه
+
+<p align="center">
+  <img src="docs/screenshots/home-dark.png" alt="صفحهٔ اصلی نویسار در اندروید" width="260">
+  <img src="docs/screenshots/table-dark.png" alt="خروجی جدول فارسی در نویسار" width="260">
+</p>
+
+<p align="center"><em>صفحهٔ اصلی اندروید · بازبینی خروجی جدول فارسی</em></p>
+
 ## Printed Persian OCR · v0.4.0
 
 Nevisar OCR runs locally on Windows x64 and Android ARM64. It detects layout and text lines, reads Persian with an auxiliary English reader, and handles RTL tables and poetry. Digit review and Persian half-space (ZWNJ) repair are optional. Review the result before using it, especially on forms or multi-column pages. Handwriting is outside this version.
@@ -54,6 +63,14 @@ Layout runs serially by default. The optional parallel setting used more memory 
 OCR requires no account, API key or network. Update checks contact GitHub only when requested. Production update keys are unconfigured. External links and share destinations may use the network. Keep debug reports private because they contain text and crops.
 
 The [evaluation results](RELEASE.md) use synthetic pages on Linux. Native Windows, Android camera performance and phone thermals remain unverified.
+
+## مشارکت · Contributing
+
+گزارش خطا و پیشنهاد بهبود را در Issues ثبت کنید؛ برای خطای OCR یک نمونهٔ مصنوعی یا صفحهٔ بدون اطلاعات شخصی بفرستید و پلتفرم و نسخه را بنویسید. سورس نسخهٔ ۰٫۴٫۰ داخل فایل `Nevisar-OCR-0.4.0-GitHub-ready.zip` در همین ریپو و ریلیز است؛ راهنمای توسعه و تست داخل همان بسته (`CONTRIBUTING.md`) آمده است. هرگز سند واقعی دانش‌آموز، توکن یا فایل امضا را ارسال نکنید.
+
+## تغییرات نسخه‌ها · Changelog
+
+نسخه‌های قابل دانلود و توضیح تغییرات هر نسخه در [Releases](../../releases) منتشر می‌شود؛ خلاصهٔ تغییرات در [CHANGELOG.md](CHANGELOG.md) است.
 
 ## License
 
